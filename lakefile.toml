@@ -1,4 +1,4 @@
-name = "flag-major-unimodality"
+name = "FlagMajor"
 version = "0.1.0"
 keywords = ["math", "combinatorics", "lean4"]
 defaultTargets = ["FlagMajor"]

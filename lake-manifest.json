@@ -91,6 +91,6 @@
    "inputRev": "v4.35.0",
    "inherited": true,
    "configFile": "lakefile.toml"}],
- "name": "flag-major-unimodality",
+ "name": "FlagMajor",
  "lakeDir": ".lake",
  "fixedToolchain": false}
