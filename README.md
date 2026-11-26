@@ -13,13 +13,25 @@ A complete, zero-`sorry` Lean 4 formalization of the **Adin–Brenti–Roichman 
 In *Equi-distribution over descent classes of the hyperoctahedral group* (JCTA 113, 2006, 917–933), Adin, Brenti, and Roichman proposed three equivalent symmetric unimodality conjectures:
 
 - **Conjecture 5.3 (Reduced Polynomial Form)**: For every $0 \le k < n$,
-  $$P_{n,k}(q) = \begin{bmatrix} n \\ k \end{bmatrix}_q \prod_{j=k+1}^n (1 + q^j)$$
-  is **symmetric (palindromic) and unimodal**, where $\begin{bmatrix} n \\ k \end{bmatrix}_q$ denotes the Gaussian $q$-binomial coefficient.
+
+  ```math
+  P_{n,k}(q) = \begin{bmatrix} n \\ k \end{bmatrix}_q \prod_{j=k+1}^n (1 + q^j)
+  ```
+
+  is **symmetric (palindromic) and unimodal**, where the bracket denotes the Gaussian $q$-binomial coefficient (also written $\binom{n}{k}_q$).
 - **Conjecture 5.2 (Descent-Class `fmaj` Form)**: For every $M \subseteq \{0, 1, \dots, n-1\}$, the flag-major generating polynomial over the inverse descent class in the hyperoctahedral group $B_n$,
-  $$\sum_{\substack{\sigma \in B_n \\ \operatorname{Des}_B(\sigma^{-1}) \subseteq M}} q^{\operatorname{fmaj}(\sigma)},$$
-  is symmetric and unimodal, where $\operatorname{fmaj}(\sigma) = 2\operatorname{maj}_A(\sigma) + \operatorname{neg}(\sigma)$ under the standard linear order $-n < \dots < -1 < 0 < 1 < \dots < n$.
+
+  ```math
+  \sum_{\substack{\sigma \in B_n \\ \mathrm{Des}_B(\sigma^{-1}) \subseteq M}} q^{\mathrm{fmaj}(\sigma)},
+  ```
+
+  is symmetric and unimodal, where $\mathrm{fmaj}(\sigma) = 2\,\mathrm{maj}_A(\sigma) + \mathrm{neg}(\sigma)$ under the standard linear order $-n < \dots < -1 < 0 < 1 < \dots < n$.
 - **Conjecture 5.1 (Fixed Last-Letter Form)**: For every $M \subseteq \{0, 1, \dots, n-1\}$ and $i \in \{\pm 1, \dots, \pm n\}$,
-  $$\sum_{\substack{\sigma \in B_n \\ \operatorname{Des}_B(\sigma^{-1}) \subseteq M,\, \sigma(n) = i}} q^{\operatorname{fmaj}(\sigma)}$$
+
+  ```math
+  \sum_{\substack{\sigma \in B_n \\ \mathrm{Des}_B(\sigma^{-1}) \subseteq M,\; \sigma(n) = i}} q^{\mathrm{fmaj}(\sigma)}
+  ```
+
   is symmetric and unimodal up to an overall monomial shift $q^s$.
 
 ### Main Formalized Theorems
@@ -45,7 +57,7 @@ The library consists of **16 Lean 4 files (23,651 lines)** with zero `sorry`, ze
 | `FlagMajor.lean` | 21 | Root module re-exporting all 15 submodules |
 | `FlagMajor/Unimodal.lean` | 291 | `PalindromicPoly`, `UnimodalPoly`, `SymmetricUnimodalPoly`, `ShiftedSymmetricUnimodalPoly` |
 | `FlagMajor/Sl2Unimodal.lean` | 1,034 | Proctor `sl₂` unimodality engine, Hughes's theorem, and Sylvester's theorem core |
-| `FlagMajor/QBinomial.lean` | 175 | $[n]_q$, $[n]!_q$, Gaussian binomials $\begin{bmatrix} n \\ k \end{bmatrix}_q$, and `abrPoly n k` |
+| `FlagMajor/QBinomial.lean` | 175 | $[n]_q$, $[n]!_q$, Gaussian $q$-binomials $\binom{n}{k}_q$, and `abrPoly n k` |
 | `FlagMajor/SignedPerm.lean` | 197 | Hyperoctahedral group $B_n$, `desB`, `majA`, `fmaj`, `lengthB` |
 | `FlagMajor/CoeffList.lean` | 697 | Computable coefficient lists for `abrPoly` |
 | `FlagMajor/Reductions.lean` | 2,034 | Palindromicity, degree formulas, Stanley's product theorem, $q^2$-factorization, and $C_m$-bridge |
