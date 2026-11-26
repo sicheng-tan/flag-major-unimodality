@@ -1,0 +1,65 @@
+name: Lean 4 CI & Axiom Audit
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  build-and-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build FlagMajor with Mathlib cache
+        uses: leanprover/lean-action@v1
+        with:
+          use-mathlib-cache: true
+          use-github-cache: true
+
+      - name: Audit forbidden constructs (sorry / admit / axiom / native_decide)
+        run: |
+          if grep -rnE '\b(sorry|admit|axiom|native_decide)\b' FlagMajor.lean FlagMajor/; then
+            echo "::error::Forbidden construct found in Lean source files."
+            exit 1
+          fi
+          echo "Static audit passed: 0 forbidden constructs."
+
+      - name: Verify kernel axioms (#print axioms)
+        run: |
+          output=$(lake env lean --stdin <<'EOF'
+          import FlagMajor
+          #print axioms FlagMajor.abrPoly_symmetricUnimodal_all
+          #print axioms FlagMajor.abrPoly_symmetricUnimodal_kahler
+          #print axioms FlagMajor.fmaj_descent_symmetricUnimodal_all
+          #print axioms FlagMajor.fmaj_withLast_symmetricUnimodal_all
+          #print axioms FlagMajor.fmaj_iff_abrPoly
+          EOF
+          )
+          echo "$output"
+          python3 - "$output" <<'PY'
+          import sys
+          out = sys.argv[1]
+          expected = [
+              "FlagMajor.abrPoly_symmetricUnimodal_all",
+              "FlagMajor.abrPoly_symmetricUnimodal_kahler",
+              "FlagMajor.fmaj_descent_symmetricUnimodal_all",
+              "FlagMajor.fmaj_withLast_symmetricUnimodal_all",
+              "FlagMajor.fmaj_iff_abrPoly",
+          ]
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for thm in expected:
+              prefix = f"'{thm}' depends on axioms: ["
+              lines = [l.strip() for l in out.splitlines() if l.strip().startswith(prefix)]
+              if not lines:
+                  sys.exit(f"Missing axiom report for {thm}")
+              axioms_str = lines[0][len(prefix):].rstrip("]")
+              axioms = {a.strip() for a in axioms_str.split(",") if a.strip()}
+              extra = axioms - allowed
+              if extra:
+                  sys.exit(f"Unexpected axioms for {thm}: {sorted(extra)}")
+          print("All 5 main theorems verified: only standard axioms [propext, Classical.choice, Quot.sound].")
+          PY

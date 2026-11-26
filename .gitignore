@@ -1,0 +1,10 @@
+/.lake
+/build
+*.olean
+*.olean.server
+*.olean.private
+*.ilean
+*.ir
+*.ir.sig
+*.trace
+.DS_Store
