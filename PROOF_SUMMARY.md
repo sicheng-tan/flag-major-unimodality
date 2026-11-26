@@ -60,33 +60,42 @@
 ## 3. 核心证明路线（齐性 Kähler Hard Lefschetz + Kostant 上同调）
 
 ### 第一步：`FlagMajor/ParabolicWeyl.lean` — Kostant 范数引理与 $W^J$ Poincaré 多项式
-1. 形式化型 $B_n$ 抛物商 $W(B_n)/(S_{n-k} \times W(B_k))$ 的最小长度陪集代表元 `MinCosetRep n k`（记作 $W^J$）及其反演根集 $\Phi_w \subseteq \Phi(\mathfrak{u})$（`phiW w`）。
-2. 证明 **Kostant 范数引理**（`kostant_norm_le`、`kostant_norm_eq_iff`、`kostant_norm_phiU_eq_iff`）：对任意根子集 $S \subseteq \Phi(\mathfrak{u})$，记 $\langle S \rangle := \sum_{\alpha \in S} \alpha$，则
 
-   $$
-   \|\rho - \langle S \rangle\|^2 \le \|\rho\|^2,
-   $$
+形式化型 $B_n$ 抛物商 $W(B_n)/(S_{n-k} \times W(B_k))$ 的最小长度陪集代表元 `MinCosetRep n k`（记作 $W^J$）及其反演根集 $\Phi_w \subseteq \Phi(\mathfrak{u})$（`phiW w`）。证明 **Kostant 范数引理**（`kostant_norm_le`、`kostant_norm_eq_iff`、`kostant_norm_phiU_eq_iff`）：对任意根子集 $S \subseteq \Phi(\mathfrak{u})$，记 $\langle S \rangle := \sum_{\alpha \in S} \alpha$，则
 
-   且等号成立当且仅当存在唯一 $w \in W^J$ 使得 $S = \Phi_w$。
-3. 证明 **Poincaré 多项式恒等式**（`sum_minCoset_X_pow_eq_abrPoly`、`card_minCoset_eq_abrPoly_coeff`、`card_phiU_eq_abrPoly_natDegree`）：
+$$
+\|\rho - \langle S \rangle\|^2 \le \|\rho\|^2,
+$$
 
-   $$
-   \sum_{w \in W^J} q^{|\Phi_w|} = P_{n,k}(q), \qquad [q^p] P_{n,k}(q) = \#\{w \in W^J \mid |\Phi_w| = p\}, \qquad \deg P_{n,k} = |\Phi(\mathfrak{u})|.
-   $$
+且等号成立当且仅当存在唯一 $w \in W^J$ 使得 $S = \Phi_w$。进而证明 **Poincaré 多项式恒等式**（`sum_minCoset_X_pow_eq_abrPoly`、`card_minCoset_eq_abrPoly_coeff`、`card_phiU_eq_abrPoly_natDegree`）：
+
+$$
+\sum_{w \in W^J} q^{|\Phi_w|} = P_{n,k}(q), \qquad [q^p] P_{n,k}(q) = \#\{w \in W^J \mid |\Phi_w| = p\}, \qquad \deg P_{n,k} = |\Phi(\mathfrak{u})|.
+$$
 
 ### 第二步：`FlagMajor/KostantLaplacian.lean` — Kostant Laplacian 恒等式与调和空间分解
-1. 定义 $\mathfrak{u}$-Chevalley–Eilenberg 微分 $d_{\mathfrak{u}}$ 及其 Hodge Laplacian $\Delta_{\mathfrak{u}} = d_{\mathfrak{u}} d_{\mathfrak{u}}^\dagger + d_{\mathfrak{u}}^\dagger d_{\mathfrak{u}}$，并证明 **Kostant Laplacian 公式**（`laplacianU_eq_kostant`）。
-2. 导出最高权向量上的本征值公式（`laplacianU_of_isHWVec`）：最高权为 $\mu$ 的 $\mathfrak{l}$-最高权向量 $v$ 满足 $\Delta_{\mathfrak{u}} v = \frac{1}{2}(\|\rho\|^2 - \|\rho + \mu\|^2)\, v$。
-3. 结合 `kostant_norm_phiU_eq_iff` 证出 $\ker(\Delta_{\mathfrak{u}})$ 正交分解为由各 $e_{\Phi_w}$（$w \in W^J$）生成的两两正交、不可约且不同构的 Levi 模直和，进而由 Schur 引理得到 Levi-等变自同态空间的精确维数（`homLSubspace_eq_bot_of_ne`、`finrank_homLSubspace_diag`）。
+
+定义 $\mathfrak{u}$-Chevalley–Eilenberg 微分 $d_{\mathfrak{u}}$ 及其 Hodge Laplacian $\Delta_{\mathfrak{u}} = d_{\mathfrak{u}} d_{\mathfrak{u}}^\dagger + d_{\mathfrak{u}}^\dagger d_{\mathfrak{u}}$，证明 **Kostant Laplacian 公式**（`laplacianU_eq_kostant`），并导出最高权向量上的本征值公式（`laplacianU_of_isHWVec`）：对最高权为 $\mu$ 的 $\mathfrak{l}$-最高权向量 $v$，
+
+$$
+\Delta_{\mathfrak{u}} v = \frac{1}{2}\bigl(\|\rho\|^2 - \|\rho + \mu\|^2\bigr)\, v.
+$$
+
+结合 `kostant_norm_phiU_eq_iff` 证出 $\ker(\Delta_{\mathfrak{u}})$ 正交分解为由各 $e_{\Phi_w}$（$w \in W^J$）生成的两两正交、不可约且不同构的 Levi 模直和，进而由 Schur 引理得到 Levi-等变自同态空间的精确维数（`homLSubspace_eq_bot_of_ne`、`finrank_homLSubspace_diag`）。
 
 ### 第三步：`FlagMajor/BettiIdentity.lean` — Koszul 同构、滤过塌缩与 Betti 数恒等式
-1. 证明 $d_{\mathfrak{u}}^2 = 0$（`dU_sq`），构造 **Koszul 张量同构** $\mathrm{koszulEquiv} : \Lambda^\bullet \mathfrak{m}^* \xrightarrow{\sim} \mathrm{End}_{\mathbb{C}}(\Lambda^\bullet \mathfrak{u}^*)$，精确交织左右 Levi 作用并将退化微分 $d_0 = d_+ + d_-$ 的 Laplacian $\Delta_0$ 化为左、右 $\Delta_{\mathfrak{u}}$ 之和。
-2. 结合 Schur 维数定理，证明奇数次 $\Delta_0$-调和子空间为零（`invDeg_odd_inf_ker_laplacian0_eq_bot`），偶数次 $\Delta_0$-调和子空间维数等于 $\#\{w \in W^J \mid |\Phi_w| = p\}$（`finrank_invDeg_even_inf_ker_laplacian0`）。
-3. 将微分拆分为 $d_{\mathrm{unscaled}} = d_0 + d_{\mathrm{cross}}$，证明 $d_0$ 保持正权滤过 `posWeight` 而 $d_{\mathrm{cross}}$ 严格提高 `posWeight`，调用 `hodge_ker_laplacian` 与 `filtered_collapse` 证出 **Betti 数恒等式**（`cochainBetti_dUnscaled_eq_card_minCoset`）：
 
-   $$
-   \beta_{2p}\!\left((\Lambda^\bullet \mathfrak{m}^*)^{\mathfrak{l}}, d_{\mathrm{unscaled}}\right) = \#\{w \in W^J \mid |\Phi_w| = p\}.
-   $$
+证明 $d_{\mathfrak{u}}^2 = 0$（`dU_sq`），构造 **Koszul 张量同构**
+
+$$
+\mathrm{koszulEquiv} : \Lambda^\bullet \mathfrak{m}^* \xrightarrow{\;\sim\;} \mathrm{End}_{\mathbb{C}}(\Lambda^\bullet \mathfrak{u}^*),
+$$
+
+精确交织左右 Levi 作用并将退化微分 $d_0 = d_+ + d_-$ 的 Laplacian $\Delta_0$ 化为左、右 $\Delta_{\mathfrak{u}}$ 之和。结合 Schur 维数定理，证明奇数次 $\Delta_0$-调和子空间为零（`invDeg_odd_inf_ker_laplacian0_eq_bot`），偶数次 $\Delta_0$-调和子空间维数等于 $\#\{w \in W^J \mid |\Phi_w| = p\}$（`finrank_invDeg_even_inf_ker_laplacian0`）。再将微分拆分为 $d_{\mathrm{unscaled}} = d_0 + d_{\mathrm{cross}}$，证明 $d_0$ 保持正权滤过 `posWeight` 而 $d_{\mathrm{cross}}$ 严格提高 `posWeight`，调用 `hodge_ker_laplacian` 与 `filtered_collapse` 证出 **Betti 数恒等式**（`cochainBetti_dUnscaled_eq_card_minCoset`）：
+
+$$
+\beta_{2p}\!\left((\Lambda^\bullet \mathfrak{m}^*)^{\mathfrak{l}}, d_{\mathrm{unscaled}}\right) = \#\{w \in W^J \mid |\Phi_w| = p\}.
+$$
 
 ### 第四步：`FlagMajor/KahlerLefschetz.lean` 与 `FlagMajor/Conjecture.lean` — Hard Lefschetz 递增与主定理收尾
 1. 在 $(\Lambda^\bullet \mathfrak{m}^*)^{\mathfrak{l}}$ 上构造与 Kähler Laplacian 交换的 $\mathfrak{sl}_2$-三元组 $(L, \Lambda, H)$，证出偶次 Betti 数在前半段 $p \le |\Phi(\mathfrak{u})|/2$ 的单调递增不等式（`cochainBetti_dUnscaled_rising`）。

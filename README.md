@@ -12,27 +12,29 @@ A complete, zero-`sorry` Lean 4 formalization of the **Adin–Brenti–Roichman 
 
 In *Equi-distribution over descent classes of the hyperoctahedral group* (JCTA 113, 2006, 917–933), Adin, Brenti, and Roichman proposed three equivalent symmetric unimodality conjectures:
 
-- **Conjecture 5.3 (Reduced Polynomial Form)**: For every $0 \le k < n$,
+**Conjecture 5.3 (Reduced Polynomial Form).** For every $0 \le k < n$, the polynomial
 
-  ```math
-  P_{n,k}(q) = \begin{bmatrix} n \\ k \end{bmatrix}_q \prod_{j=k+1}^n (1 + q^j)
-  ```
+$$
+P_{n,k}(q) = \binom{n}{k}_q \prod_{j=k+1}^n (1 + q^j)
+$$
 
-  is **symmetric (palindromic) and unimodal**, where the bracket denotes the Gaussian $q$-binomial coefficient (also written $\binom{n}{k}_q$).
-- **Conjecture 5.2 (Descent-Class `fmaj` Form)**: For every $M \subseteq \{0, 1, \dots, n-1\}$, the flag-major generating polynomial over the inverse descent class in the hyperoctahedral group $B_n$,
+is **symmetric (palindromic) and unimodal**, where $\binom{n}{k}_q$ denotes the Gaussian $q$-binomial coefficient.
 
-  ```math
-  \sum_{\substack{\sigma \in B_n \\ \mathrm{Des}_B(\sigma^{-1}) \subseteq M}} q^{\mathrm{fmaj}(\sigma)},
-  ```
+**Conjecture 5.2 (Descent-Class `fmaj` Form).** For every $M \subseteq \{0, 1, \dots, n-1\}$, the flag-major generating polynomial over the inverse descent class in the hyperoctahedral group $B_n$,
 
-  is symmetric and unimodal, where $\mathrm{fmaj}(\sigma) = 2\,\mathrm{maj}_A(\sigma) + \mathrm{neg}(\sigma)$ under the standard linear order $-n < \dots < -1 < 0 < 1 < \dots < n$.
-- **Conjecture 5.1 (Fixed Last-Letter Form)**: For every $M \subseteq \{0, 1, \dots, n-1\}$ and $i \in \{\pm 1, \dots, \pm n\}$,
+$$
+\sum_{\sigma \in B_n,\; \mathrm{Des}_B(\sigma^{-1}) \subseteq M} q^{\mathrm{fmaj}(\sigma)},
+$$
 
-  ```math
-  \sum_{\substack{\sigma \in B_n \\ \mathrm{Des}_B(\sigma^{-1}) \subseteq M,\; \sigma(n) = i}} q^{\mathrm{fmaj}(\sigma)}
-  ```
+is symmetric and unimodal, where $\mathrm{fmaj}(\sigma) = 2\,\mathrm{maj}_A(\sigma) + \mathrm{neg}(\sigma)$ under the standard linear order $-n < \dots < -1 < 0 < 1 < \dots < n$.
 
-  is symmetric and unimodal up to an overall monomial shift $q^s$.
+**Conjecture 5.1 (Fixed Last-Letter Form).** For every $M \subseteq \{0, 1, \dots, n-1\}$ and $i \in \{\pm 1, \dots, \pm n\}$,
+
+$$
+\sum_{\sigma \in B_n,\; \mathrm{Des}_B(\sigma^{-1}) \subseteq M,\; \sigma(n) = i} q^{\mathrm{fmaj}(\sigma)}
+$$
+
+is symmetric and unimodal up to an overall monomial shift $q^s$.
 
 ### Main Formalized Theorems
 
